@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #0d1420;
+  --ink-2: #121b29;
+  --panel: #16202f;
+  --panel-2: #1d2a3d;
+  --line: rgba(239, 230, 210, 0.12);
+  --paper: #efe6d2;
+  --muted: #98a3b5;
+  --lib: #3b7bd0;
+  --lib-deep: #17335a;
+  --fasc: #d0413a;
+  --fasc-deep: #5a1a1a;
+  --brass: #d9b25a;
+  --radius: 14px;
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: clamp(15px, 0.9vw + 11px, 18px); }
+
+body {
+  font-family: var(--body);
+  color: var(--paper);
+  min-height: 100vh;
+  padding: clamp(10px, 2vw, 24px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(59,123,208,.22), transparent 60%),
+    radial-gradient(1100px 520px at 92% 110%, rgba(208,65,58,.20), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+}
+
+.app { width: 100%; max-width: 1080px; display: flex; flex-direction: column; gap: clamp(12px, 2vw, 20px); }
+
+/* ---------- tipografia ---------- */
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: .01em; text-align: left; text-transform: none; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); border: 0; padding: 0; margin: 0 0 .4em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: .35em; }
+h3 { font-size: 1.5rem; }
+.subtitle { color: var(--muted); font-size: 1rem; line-height: 1.55; max-width: 62ch; margin-bottom: 1.2rem; font-family: var(--body); }
+.subtitle strong { color: var(--paper); }
+
+/* ---------- barra superiore + giocatori ---------- */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 4px; }
+.brand { font-family: var(--display); font-weight: 900; font-size: 1.4rem; display: flex; gap: .5ch; align-items: baseline; }
+.brand .b-lib { color: var(--lib); } .brand .b-fasc { color: var(--fasc); } .brand i { color: var(--muted); font-style: normal; font-weight: 600; font-size: .9em; }
+.phase-label { font-size: .9rem; color: var(--ink); background: var(--brass); padding: .3em .8em; border-radius: 99px; font-weight: 700; }
+
+.roster { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.p-chip { flex: 0 0 auto; display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); font-weight: 600; font-size: .9rem; }
+.p-chip .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); font-family: var(--display); font-weight: 900; font-size: 1.05rem; }
+.p-chip small { display: block; font-size: .7rem; font-weight: 600; color: var(--brass); line-height: 1; margin-top: 2px; }
+.p-chip.is-pres { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass) inset; }
+.p-chip.is-pres .av { background: var(--brass); color: var(--ink); }
+.p-chip.is-canc { border-color: var(--lib); }
+.p-chip.is-canc .av { background: var(--lib); }
+.p-chip.dead { opacity: .4; text-decoration: line-through; }
+
+/* ---------- pannelli ---------- */
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--ink-2));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 3.4vw, 36px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45);
+}
+.screen-animate { animation: rise .35s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.pass-tag { display: inline-block; color: var(--brass); font-weight: 700; font-size: .9rem; margin-bottom: .6rem; }
+.pass-box { text-align: center; }
+.pass-box h2, .pass-box .subtitle { text-align: center; margin-left: auto; margin-right: auto; }
+.pass-player-name { font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1; margin: .1em 0 .3em; color: var(--paper); }
+
+/* ---------- setup ---------- */
+.hero { padding: clamp(6px, 2vw, 18px) 0 6px; }
+.hero h1 span { display: block; }
+.hero .h-lib { color: var(--lib); }
+.hero .h-vs { color: var(--muted); font-size: .38em; font-weight: 600; margin: .1em 0; }
+.hero .h-fasc { color: var(--fasc); }
+
+.count-selector { display: flex; gap: 10px; margin: 8px 0 18px; flex-wrap: wrap; }
+.count-btn { min-width: 64px; height: 56px; padding: 0 18px; border-radius: 12px; background: var(--panel-2); color: var(--paper); border: 1px solid var(--line); font-family: var(--display); font-size: 1.7rem; font-weight: 800; cursor: pointer; transition: background .15s, transform .15s; }
+.count-btn:hover { transform: translateY(-2px); }
+.count-btn.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+.role-pill { background: rgba(217,178,90,.08); border: 1px solid rgba(217,178,90,.35); color: var(--paper); padding: 12px 16px; border-radius: 12px; line-height: 1.6; font-size: .95rem; margin: 0 0 20px; max-width: 70ch; }
+.names-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.name-field { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; transition: border-color .15s; }
+.name-field:focus-within { border-color: var(--brass); }
+.name-field span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.name-field input { background: transparent; border: 0; color: var(--paper); font: 600 1.1rem var(--body); padding: 2px 0; }
+.name-field input:focus { outline: none; }
+
+/* ---------- bottoni ---------- */
+.btn-primary, .btn-secondary, .btn-danger { font-family: var(--body); font-weight: 700; font-size: 1rem; padding: 14px 26px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: transform .15s, filter .15s, background .15s; }
+.btn-primary { background: var(--paper); color: var(--ink); }
+.btn-secondary { background: var(--panel-2); color: var(--paper); border-color: var(--line); }
+.btn-danger { background: var(--fasc); color: #fff; }
+.btn-primary:hover, .btn-secondary:hover, .btn-danger:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-primary:disabled { opacity: .35; cursor: not-allowed; transform: none; filter: none; }
+.center-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.panel > .center-actions:last-child { justify-content: flex-start; }
+.pass-box .center-actions { justify-content: center !important; }
+
+button:focus-visible, select:focus-visible, input:focus-visible, .law-card-visual:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* ---------- tabellone ---------- */
+.board-wrapper { display: flex; flex-direction: column; gap: 10px; }
+.board-track { border-radius: 18px; padding: clamp(10px, 1.8vw, 18px); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.liberal-track { background: linear-gradient(100deg, var(--lib-deep), #0f1f38 70%); border-color: rgba(59,123,208,.45); }
+.fascist-track { background: linear-gradient(100deg, var(--fasc-deep), #2d0f10 70%); border-color: rgba(208,65,58,.45); }
+.track-label { font-family: var(--display); font-weight: 800; font-size: clamp(1.2rem, 2.6vw, 1.7rem); display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; letter-spacing: .02em; }
+.liberal-track .track-label { color: #9cc3f5; } .fascist-track .track-label { color: #f1a39e; }
+.track-label small { font-size: .8em; color: var(--paper); opacity: .8; font-weight: 700; }
+.track-slots { display: grid; gap: clamp(5px, 1vw, 12px); }
+.track-slots.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.track-slots.cols-6 { grid-template-columns: repeat(6, 1fr); }
+.slot { aspect-ratio: 134 / 154; border-radius: 10px; overflow: hidden; background: #0007; }
+.slot img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; }
+.slot:not(.filled) img { opacity: .55; filter: saturate(.8); }
+.slot.filled { box-shadow: 0 0 0 2px var(--brass), 0 10px 24px rgba(0,0,0,.55); animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; }
+.slot.filled img { opacity: 1; object-fit: contain; background: #e8dcc0; }
+@keyframes stamp { from { transform: scale(1.35) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.board-info { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 6px; color: var(--muted); font-size: .9rem; }
+.chaos-track { display: flex; align-items: center; gap: 8px; }
+.chaos-dot { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--panel); font-weight: 700; font-size: .85rem; color: var(--muted); }
+.chaos-dot.on { background: var(--fasc); color: #fff; border-color: var(--fasc); box-shadow: 0 0 14px rgba(208,65,58,.7); }
+.deck-info { display: flex; gap: 16px; } .deck-info b { color: var(--paper); }
+
+/* ---------- tessera ruolo (flip 3D) ---------- */
+.secret-role-wrapper { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.role-card-frame { width: min(300px, 72vw, 34vh); min-width: 190px; aspect-ratio: 322 / 628; position: relative; border-radius: 16px; box-shadow: 0 24px 50px rgba(0,0,0,.6); overflow: hidden; background: var(--panel-2); }
+.role-card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.role-card-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, #111a28 0 14px, #16202f 14px 28px); border: 2px solid var(--brass); border-radius: 16px; color: var(--brass); user-select: none; }
+.role-card-cover p { color: var(--muted) !important; font-size: .9rem; }
+.ally-note { background: rgba(208,65,58,.12); border: 1px solid rgba(208,65,58,.5); padding: 12px 16px; border-radius: 12px; max-width: 480px; text-align: center; font-size: .95rem; line-height: 1.5; }
+
+/* ---------- carte in mano ---------- */
+.cards-row { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(10px, 2.4vw, 26px); margin: 22px 0; perspective: 900px; }
+.law-card-visual { width: clamp(108px, 26vw, 240px); border-radius: 14px; overflow: hidden; cursor: pointer; background: #e8dcc0; border: 0; box-shadow: 0 14px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease, filter .2s; }
+.law-card-visual:hover { transform: translateY(-6px) rotateX(3deg); }
+.law-card-visual.liberal { box-shadow: 0 14px 30px rgba(0,0,0,.5), 0 0 0 2px rgba(59,123,208,.6); }
+.law-card-visual.fascist { box-shadow: 0 14px 30px rgba(0,0,0,.5), 0 0 0 2px rgba(208,65,58,.6); }
+.law-card-visual.selected { transform: translateY(-12px) scale(1.04); box-shadow: 0 0 0 3px var(--brass), 0 0 36px rgba(217,178,90,.55); }
+.law-sprite-img { display: block; width: 100%; height: auto; object-fit: contain; }
+.law-card-footer { padding: 9px 6px; text-align: center; font-weight: 700; font-size: clamp(.65rem, 1.5vw, .85rem); color: #fff; background: var(--ink); }
+.law-card-visual.liberal .law-card-footer { background: var(--lib-deep); }
+.law-card-visual.fascist .law-card-footer { background: var(--fasc-deep); }
+.law-card-visual.selected .law-card-footer { background: var(--brass); color: var(--ink); }
+
+/* ---------- governo / potere / fine ---------- */
+.gov-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; max-width: 600px; }
+.gov-box select { font: 700 1rem var(--body); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); color: var(--paper); margin-left: 8px; }
+.gov-box .center-actions { justify-content: flex-start; }
+.power-banner { background: linear-gradient(135deg, var(--fasc-deep), #2a0e0f); border: 1px solid rgba(208,65,58,.55); padding: clamp(16px, 3vw, 28px); border-radius: 16px; }
+.power-banner h2 { color: #fff; }
+.power-banner .role-pill { color: var(--paper); }
+.power-banner .center-actions { justify-content: flex-start; }
+
+@media (max-width: 600px) {
+  .phase-label { font-size: .78rem; }
+  .board-info { font-size: .8rem; }
+  .chaos-dot { width: 1.6rem; height: 1.6rem; }
+  .btn-primary, .btn-secondary, .btn-danger { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
